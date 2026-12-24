@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "request": "launch",
+            "name": "Spring Boot (PostgreSQL)",
+            "vmArgs": "-Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8",
+            "mainClass": "com.example.demo.DemoApplication",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
