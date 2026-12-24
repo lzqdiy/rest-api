@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: lzqdiy-rest-api
+    runtime: docker
+    region: singapore
+    plan: free
+    healthCheckPath: /api/customers
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: render
+      - key: DB_HOST
+        fromDatabase:
+          name: customer-api-db
+          property: host
+      - key: SPRING_DATASOURCE_USERNAME
+        fromDatabase:
+          name: customer-api-db
+          property: user
+      - key: SPRING_DATASOURCE_PASSWORD
+        fromDatabase:
+          name: customer-api-db
+          property: password
+
+databases:
+  - name: customer-api-db
+    region: singapore
+    plan: free
+    databaseName: customer_api
+    ipAllowList: []
